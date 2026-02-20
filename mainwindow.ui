@@ -1,0 +1,1214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>967</width>
+    <height>629</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>QMC - K App</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+    background-color: #1e1e1e;
+}
+
+QWidget#page_Welcome {
+    background-color:#1e1e1e;
+}
+
+QWidget#page_QMC {
+    background-color: #e9ecef;
+	padding: 10 10px;
+}
+
+QWidget#page_Karnaugh {
+    background-color: #e9ecef;
+	padding: 10 10px;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QGridLayout" name="gridLayout">
+    <item row="0" column="0">
+     <widget class="QStackedWidget" name="stackedWidget">
+      <property name="styleSheet">
+       <string notr="true">QGroupBox {
+    background-color: #e9ecef; /* Trùng màu nền để lấp lỗ trắng */
+    border: 2px solid #087f5b; /* Viền xanh theo màu bạn chọn */
+    border-radius: 8px;
+    margin-top: 15px; /* Tạo khoảng trống cho tiêu đề */
+    font-weight: bold;
+    color: #087f5b;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 10px;
+    padding: 0 0px;
+}
+
+#groupBox_3::title{
+	padding: 5 0px;
+}
+
+#groupBox_4::title{
+	padding: 5 0px;
+}
+
+#groupBox_5::title{
+	padding: 5 0px;
+}
+
+#groupBox_6::title{
+	padding: 5 0px;
+}
+
+#groupBox_7::title{
+	padding: 5 0px;
+}
+
+#groupBox_8::title{
+	padding: 5 0px;
+}
+
+#groupBox_9::title{
+	padding: 5 0px;
+}
+
+QLineEdit, QSpinBox, QTextEdit {
+    background-color: #ffffff;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    padding: 5px;
+    color: #333333;
+}
+
+QLineEdit:focus {
+    border: 2px solid #087f5b;
+}
+
+#txtResult {
+    color: #087f5b;
+    font-size: 14px;
+}
+
+QLabel {
+    color: #087f5b;
+    font-size: 14px;
+}
+
+#numOut{
+	font-size: 14px;
+}
+
+#titleLabel{
+	font-size: 24px;
+	font-weight: bold;
+	qproperty-alignment: AlignCenter;
+	backgroud-color:#495057;
+}
+
+#lblMapTitle{
+	font-size: 30px;
+	font-weight: bold;
+	qproperty-alignment: AlignCenter;
+	backgroud-color:#495057;
+}
+
+QStackedWidget#page_Karnaugh{
+	background-color: #ffffff;
+}
+
+QComboBox#cbNumVars{
+	background-color: #ffffff;
+	color: #087f5b;
+	font-size: 18px;
+	font-weight: bold;
+	border: 2px solid #087f5b; 
+	border-radius: 5px;
+	padding: 5 10px;
+}
+
+QComboBox#cbNumVars QAbstractItemView{
+	selection-background-color: #2E7D32;
+	color: #087f5b;
+}
+
+QTextEdit#txtResultK {
+    background-color: #f1f3f5;
+    border: 2px dashed #adb5bd;
+    border-radius: 8px;
+    color: #212529;
+    font-family: 'Consolas', monospace;
+    font-size: 13px;
+    padding: 10px;
+}</string>
+      </property>
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="page_Welcome">
+       <layout class="QGridLayout" name="gridLayout_2">
+        <item row="0" column="0">
+         <widget class="QFrame" name="frame">
+          <property name="styleSheet">
+           <string notr="true">QFrame{
+	background-color: #1e1e1e;
+}
+
+#lblTerminal{
+	background-color: #000000;
+	color: #00FF00;
+	font-family: &quot;consolas&quot;, &quot;Courier New&quot;;
+	font-size: 18px;
+	border: 2px solid #2E7D32;
+	padding: 15px;
+	border-radius: 8px;
+}
+
+QPushButton{
+	background-color:#1e1e1e;
+	color: #ffffff;
+	border: 1px solid #333333;
+	border-radius: 12px;
+	font-size: 14px;
+	font-weight: bold;
+}
+
+QPushButton:hover{
+	background-color: #2E7D32;
+    border: 1px solid #a5d6a7;
+    /* Hiệu ứng phát sáng neon */
+    border-color: #00FF00;
+}
+
+#titleLabelWel{
+	font-size: 18px;
+}</string>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::Shape::StyledPanel</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Shadow::Raised</enum>
+          </property>
+          <widget class="QPushButton" name="btnGoKarnaugh">
+           <property name="geometry">
+            <rect>
+             <x>630</x>
+             <y>280</y>
+             <width>271</width>
+             <height>29</height>
+            </rect>
+           </property>
+           <property name="text">
+            <string>Karnaugh</string>
+           </property>
+          </widget>
+          <widget class="QPushButton" name="btnGoQMC">
+           <property name="geometry">
+            <rect>
+             <x>630</x>
+             <y>230</y>
+             <width>271</width>
+             <height>29</height>
+            </rect>
+           </property>
+           <property name="text">
+            <string>Quine - McCluskey</string>
+           </property>
+          </widget>
+          <widget class="QLabel" name="lblTerminal">
+           <property name="geometry">
+            <rect>
+             <x>20</x>
+             <y>20</y>
+             <width>591</width>
+             <height>521</height>
+            </rect>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+           </property>
+          </widget>
+          <widget class="QLabel" name="titleLabelWel">
+           <property name="geometry">
+            <rect>
+             <x>650</x>
+             <y>30</y>
+             <width>231</width>
+             <height>51</height>
+            </rect>
+           </property>
+           <property name="font">
+            <font>
+             <family>Consolas</family>
+             <pointsize>-1</pointsize>
+             <italic>false</italic>
+             <bold>false</bold>
+             <kerning>false</kerning>
+            </font>
+           </property>
+           <property name="text">
+            <string>Hãy chọn một trong hai
+phương pháp dưới đây:</string>
+           </property>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="page_QMC">
+       <widget class="QGroupBox" name="groupBox_2">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>290</y>
+          <width>461</width>
+          <height>101</height>
+         </rect>
+        </property>
+        <property name="font">
+         <font>
+          <family>Sitka</family>
+          <pointsize>14</pointsize>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: #087f5b;
+background-color:#e9ecef;</string>
+        </property>
+        <property name="title">
+         <string>Biểu thức rút gọn</string>
+        </property>
+        <widget class="QTextEdit" name="txtResult">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>30</y>
+           <width>441</width>
+           <height>61</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <family>Times New Roman</family>
+           <pointsize>-1</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">font-weight: bold;
+border: 1.5px solid #099268;
+border-radius: 4px;</string>
+         </property>
+        </widget>
+       </widget>
+       <widget class="QLabel" name="titleLabel">
+        <property name="geometry">
+         <rect>
+          <x>60</x>
+          <y>20</y>
+          <width>401</width>
+          <height>31</height>
+         </rect>
+        </property>
+        <property name="font">
+         <font>
+          <family>Sitka</family>
+          <pointsize>-1</pointsize>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: #087f5b;</string>
+        </property>
+        <property name="text">
+         <string>Quine-McCluskey Algorithms</string>
+        </property>
+       </widget>
+       <widget class="QGroupBox" name="groupBox_5">
+        <property name="geometry">
+         <rect>
+          <x>500</x>
+          <y>10</y>
+          <width>431</width>
+          <height>561</height>
+         </rect>
+        </property>
+        <property name="font">
+         <font>
+          <family>Times New Roman</family>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="title">
+         <string>Bảng trạng thái</string>
+        </property>
+        <widget class="QTableWidget" name="truthTable">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>30</y>
+           <width>411</width>
+           <height>521</height>
+          </rect>
+         </property>
+        </widget>
+       </widget>
+       <widget class="QGroupBox" name="groupBox">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>70</y>
+          <width>461</width>
+          <height>211</height>
+         </rect>
+        </property>
+        <property name="font">
+         <font>
+          <family>Sitka</family>
+          <pointsize>14</pointsize>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: #087f5b;
+background-color: #e9ecef;</string>
+        </property>
+        <property name="title">
+         <string>Nhập ngõ vào</string>
+        </property>
+        <widget class="QLineEdit" name="txtInput">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>27</y>
+           <width>441</width>
+           <height>61</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <family>Times New Roman</family>
+           <pointsize>12</pointsize>
+           <bold>false</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">border: 1.5px solid #099268;
+border-radius: 4px;</string>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="btnSolve">
+         <property name="geometry">
+          <rect>
+           <x>330</x>
+           <y>140</y>
+           <width>121</width>
+           <height>51</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">#btnSolve {
+    background-color: #e9ecef;
+	color: #087f5b;
+	border: 2px solid  #087f5b;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: bold;
+	font-size: 20px;
+}
+
+#btnSolve:hover {
+    background-color: #087f5b; /* Đậm hơn một chút khi di chuột */
+	color: #ffffff;
+}
+
+#btnSolve:pressed {
+    background-color: #0ca678;
+	color: #e6fcf5;
+}</string>
+         </property>
+         <property name="text">
+          <string>Rút gọn</string>
+         </property>
+        </widget>
+        <widget class="QGroupBox" name="groupBox_3">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>120</y>
+           <width>120</width>
+           <height>71</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <family>Times New Roman</family>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="title">
+          <string>Số lượng biến</string>
+         </property>
+         <widget class="QSpinBox" name="spinVars">
+          <property name="geometry">
+           <rect>
+            <x>10</x>
+            <y>30</y>
+            <width>101</width>
+            <height>31</height>
+           </rect>
+          </property>
+          <property name="font">
+           <font>
+            <family>Times New Roman</family>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="minimum">
+           <number>1</number>
+          </property>
+          <property name="maximum">
+           <number>50</number>
+          </property>
+         </widget>
+        </widget>
+        <widget class="QLabel" name="label_2">
+         <property name="enabled">
+          <bool>true</bool>
+         </property>
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>90</y>
+           <width>441</width>
+           <height>20</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <pointsize>-1</pointsize>
+           <kerning>false</kerning>
+          </font>
+         </property>
+         <property name="text">
+          <string>Ex: 2 3 5 6 12 d 1 14 15 (Don't Care: d 1 14 15)</string>
+         </property>
+        </widget>
+        <widget class="QGroupBox" name="groupBox_4">
+         <property name="geometry">
+          <rect>
+           <x>150</x>
+           <y>120</y>
+           <width>161</width>
+           <height>71</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <family>Times New Roman</family>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="title">
+          <string>Chế độ</string>
+         </property>
+         <widget class="QRadioButton" name="radiSOP">
+          <property name="geometry">
+           <rect>
+            <x>10</x>
+            <y>30</y>
+            <width>61</width>
+            <height>25</height>
+           </rect>
+          </property>
+          <property name="text">
+           <string>SOP</string>
+          </property>
+          <property name="checked">
+           <bool>true</bool>
+          </property>
+         </widget>
+         <widget class="QRadioButton" name="radioPOS">
+          <property name="geometry">
+           <rect>
+            <x>90</x>
+            <y>30</y>
+            <width>61</width>
+            <height>25</height>
+           </rect>
+          </property>
+          <property name="text">
+           <string>POS</string>
+          </property>
+         </widget>
+        </widget>
+       </widget>
+       <widget class="QPushButton" name="btnBackToMenu">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>420</y>
+          <width>461</width>
+          <height>41</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">#btnBackToMenu {
+    background-color: #e9ecef;
+	color: #087f5b;
+	border: 2px solid  #087f5b;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: bold;
+	font-size: 16px;
+}
+
+#btnBackToMenu:hover {
+    background-color: #087f5b; /* Đậm hơn một chút khi di chuột */
+	color: #ffffff;
+}
+
+#btnBackToMenu:pressed {
+    background-color: #0ca678;
+	color: #e6fcf5;
+}</string>
+        </property>
+        <property name="text">
+         <string>Thoát</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="btnGoKmap">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>470</y>
+          <width>461</width>
+          <height>41</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">#btnGoKmap {
+    background-color: #e9ecef;
+	color: #087f5b;
+	border: 2px solid  #087f5b;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: bold;
+	font-size: 16px;
+}
+
+#btnGoKmap:hover {
+    background-color: #087f5b; /* Đậm hơn một chút khi di chuột */
+	color: #ffffff;
+}
+
+#btnGoKmap:pressed {
+    background-color: #0ca678;
+	color: #e6fcf5;
+}</string>
+        </property>
+        <property name="text">
+         <string>K - Map</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="btnClear_2">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>520</y>
+          <width>461</width>
+          <height>41</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">#btnClear_2 {
+    background-color: #e9ecef;
+	color: #087f5b;
+	border: 2px solid  #087f5b;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: bold;
+	font-size: 16px;
+}
+
+#btnClear_2:hover {
+    background-color: #087f5b; /* Đậm hơn một chút khi di chuột */
+	color: #ffffff;
+}
+
+#btnClear_2:pressed {
+    background-color: #0ca678;
+	color: #e6fcf5;
+}</string>
+        </property>
+        <property name="text">
+         <string>Reset</string>
+        </property>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="page_Karnaugh">
+       <widget class="QLabel" name="lblMapTitle">
+        <property name="geometry">
+         <rect>
+          <x>590</x>
+          <y>10</y>
+          <width>231</width>
+          <height>51</height>
+         </rect>
+        </property>
+        <property name="font">
+         <font>
+          <family>Times New Roman</family>
+          <pointsize>-1</pointsize>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="text">
+         <string>Karnaugh - Map</string>
+        </property>
+       </widget>
+       <widget class="QScrollArea" name="scrollArea">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>50</y>
+          <width>451</width>
+          <height>351</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QScrollArea#scrollArea{
+	border: none;
+	background-color: transparent;
+}
+
+QScrollArea#scrollArea &gt; QWidget &gt; QWidget{
+	background-color: transparent;
+}
+
+/* Css cho thanh cuộn ngang */
+QScrollBar:horizontal{
+	border: none;
+	background: #f0f0f0;
+	height: 8px;
+	margin: 0px 21px 0 21px;
+	border-radius: 4px;
+}
+
+QScrollBar::handle:horizontal{
+	background: #2E7D32; 
+    min-width: 20px;
+    border-radius: 4px;
+}
+
+/* Hiệu ứng khi di chuột vào con chạy */
+QScrollBar::handle:horizontal:hover {
+    background: #1B5E20; /* Xanh đậm hơn khi tương tác */
+}
+
+/* Thanh cuộn dọc */
+QScrollBar:vertical {
+    border: none;
+    background: #f0f0f0;
+    width: 8px;
+    margin: 21px 0 21px 0;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical {
+    background: #2E7D32;
+    min-height: 20px;
+    border-radius: 4px;
+}
+
+/* Ẩn các nút mũi tên ở hai đầu thanh cuộn */
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal,
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    border: none;
+    background: none;
+    width: 0px;
+    height: 0px;
+}</string>
+        </property>
+        <property name="inputMethodHints">
+         <set>Qt::InputMethodHint::ImhNone</set>
+        </property>
+        <property name="widgetResizable">
+         <bool>true</bool>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignCenter</set>
+        </property>
+        <widget class="QWidget" name="scrollAreaWidgetContents">
+         <property name="geometry">
+          <rect>
+           <x>0</x>
+           <y>0</y>
+           <width>451</width>
+           <height>351</height>
+          </rect>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout">
+          <item>
+           <widget class="QFrame" name="containerKmap">
+            <property name="frameShape">
+             <enum>QFrame::Shape::StyledPanel</enum>
+            </property>
+            <property name="frameShadow">
+             <enum>QFrame::Shadow::Raised</enum>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+       <widget class="QGroupBox" name="groupBox_6">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>400</y>
+          <width>451</width>
+          <height>171</height>
+         </rect>
+        </property>
+        <property name="font">
+         <font>
+          <family>Times New Roman</family>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">#spinVars_2{
+	background-color: #ffffff;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    padding: 5px;
+    color: #087f5b;
+}</string>
+        </property>
+        <property name="title">
+         <string>Cài đặt</string>
+        </property>
+        <widget class="QComboBox" name="cbNumVars">
+         <property name="geometry">
+          <rect>
+           <x>340</x>
+           <y>40</y>
+           <width>101</width>
+           <height>41</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <family>Times New Roman</family>
+           <pointsize>-1</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <item>
+          <property name="text">
+           <string>1 biến</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>2 biến</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>3 biến</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>4 biến</string>
+          </property>
+         </item>
+        </widget>
+        <widget class="QPushButton" name="btnBackToMenu_2">
+         <property name="geometry">
+          <rect>
+           <x>350</x>
+           <y>110</y>
+           <width>91</width>
+           <height>41</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">#btnBackToMenu_2 {
+    background-color: #e9ecef;
+	color: #087f5b;
+	border: 2px solid  #087f5b;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: bold;
+	font-size: 16px;
+}
+
+#btnBackToMenu_2:hover {
+    background-color: #087f5b; /* Đậm hơn một chút khi di chuột */
+	color: #ffffff;
+}
+
+#btnBackToMenu_2:pressed {
+    background-color: #0ca678;
+	color: #e6fcf5;
+}</string>
+         </property>
+         <property name="text">
+          <string>Thoát</string>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="btnGoQMC_2">
+         <property name="geometry">
+          <rect>
+           <x>240</x>
+           <y>110</y>
+           <width>101</width>
+           <height>41</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">#btnGoQMC_2 {
+    background-color: #e9ecef;
+	color: #087f5b;
+	border: 2px solid  #087f5b;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: bold;
+	font-size: 16px;
+}
+
+#btnGoQMC_2:hover {
+    background-color: #087f5b; /* Đậm hơn một chút khi di chuột */
+	color: #ffffff;
+}
+
+#btnGoQMC_2:pressed {
+    background-color: #0ca678;
+	color: #e6fcf5;
+}</string>
+         </property>
+         <property name="text">
+          <string>Q - MC</string>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="btnSolve_2">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>100</y>
+           <width>121</width>
+           <height>51</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">#btnSolve_2 {
+    background-color: #e9ecef;
+	color: #087f5b;
+	border: 2px solid  #087f5b;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: bold;
+	font-size: 16px;
+}
+
+#btnSolve_2:hover {
+    background-color: #087f5b; /* Đậm hơn một chút khi di chuột */
+	color: #ffffff;
+}
+
+#btnSolve_2:pressed {
+    background-color: #0ca678;
+	color: #e6fcf5;
+}</string>
+         </property>
+         <property name="text">
+          <string>Rút gọn</string>
+         </property>
+        </widget>
+        <widget class="QGroupBox" name="groupBox_8">
+         <property name="geometry">
+          <rect>
+           <x>160</x>
+           <y>20</y>
+           <width>161</width>
+           <height>61</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <family>Times New Roman</family>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QRadioButton{
+	color: #087f5b;
+}</string>
+         </property>
+         <property name="title">
+          <string>Chế độ</string>
+         </property>
+         <widget class="QRadioButton" name="radiSOP_2">
+          <property name="geometry">
+           <rect>
+            <x>10</x>
+            <y>30</y>
+            <width>61</width>
+            <height>25</height>
+           </rect>
+          </property>
+          <property name="text">
+           <string>SOP</string>
+          </property>
+          <property name="checked">
+           <bool>true</bool>
+          </property>
+         </widget>
+         <widget class="QRadioButton" name="radioPOS_2">
+          <property name="geometry">
+           <rect>
+            <x>90</x>
+            <y>30</y>
+            <width>61</width>
+            <height>25</height>
+           </rect>
+          </property>
+          <property name="text">
+           <string>POS</string>
+          </property>
+         </widget>
+        </widget>
+        <widget class="QLabel" name="numOut">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>40</y>
+           <width>91</width>
+           <height>31</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <pointsize>-1</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">#numOut{
+	font-size: 16px;
+	font-weight: bold;
+}</string>
+         </property>
+         <property name="text">
+          <string>Số đầu ra</string>
+         </property>
+        </widget>
+        <widget class="QSpinBox" name="spinVars_2">
+         <property name="geometry">
+          <rect>
+           <x>90</x>
+           <y>40</y>
+           <width>51</width>
+           <height>31</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <family>Times New Roman</family>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="minimum">
+          <number>1</number>
+         </property>
+         <property name="maximum">
+          <number>20</number>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="btnClear">
+         <property name="geometry">
+          <rect>
+           <x>150</x>
+           <y>110</y>
+           <width>71</width>
+           <height>41</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">#btnClear {
+    background-color: #e9ecef;
+	color: #087f5b;
+	border: 2px solid  #087f5b;
+    border-radius: 10px;
+    padding: 0 0px;
+    font-weight: bold;
+	font-size: 16px;
+}
+
+#btnClear:hover {
+    background-color: #087f5b; /* Đậm hơn một chút khi di chuột */
+	color: #ffffff;
+}
+
+#btnClear:pressed {
+    background-color: #0ca678;
+	color: #e6fcf5;
+}</string>
+         </property>
+         <property name="text">
+          <string>Reset</string>
+         </property>
+        </widget>
+       </widget>
+       <widget class="QGroupBox" name="groupBox_7">
+        <property name="geometry">
+         <rect>
+          <x>490</x>
+          <y>400</y>
+          <width>431</width>
+          <height>171</height>
+         </rect>
+        </property>
+        <property name="font">
+         <font>
+          <family>Times New Roman</family>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="title">
+         <string>Biểu thức rút gọn</string>
+        </property>
+        <widget class="QTextEdit" name="txtResultK">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>30</y>
+           <width>411</width>
+           <height>131</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <family>Consolas</family>
+           <pointsize>-1</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">border: 1.5px solid #099268;
+border-radius: 6px;
+color: #087f5b;
+font-size: 16px;
+font-weight: bold;
+
+QTextEdit#txtResultK QScrollBar:vertical {
+    width: 6px;
+    background: #f0f0f0;
+    margin: 0px;
+}
+
+QTextEdit#txtResultK QScrollBar::handle:vertical {
+    background: #087f5b;
+    border-radius: 3px;
+}
+
+/*
+QTextEdit#txtResultK{
+    color: #087f5b;
+    font-size: 14px;
+	font-weight: bold;
+}
+*/
+
+</string>
+         </property>
+        </widget>
+       </widget>
+       <widget class="QGroupBox" name="groupBox_9">
+        <property name="geometry">
+         <rect>
+          <x>490</x>
+          <y>60</y>
+          <width>431</width>
+          <height>341</height>
+         </rect>
+        </property>
+        <property name="font">
+         <font>
+          <family>Times New Roman</family>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="title">
+         <string>Bảng trạng thái</string>
+        </property>
+        <widget class="QTableWidget" name="truthTableKmap">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>30</y>
+           <width>411</width>
+           <height>301</height>
+          </rect>
+         </property>
+        </widget>
+       </widget>
+       <widget class="QLabel" name="label">
+        <property name="geometry">
+         <rect>
+          <x>30</x>
+          <y>30</y>
+          <width>371</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="font">
+         <font>
+          <family>Times New Roman</family>
+          <pointsize>-1</pointsize>
+          <bold>true</bold>
+          <kerning>false</kerning>
+         </font>
+        </property>
+        <property name="text">
+         <string>Click vào ô K-map hoặc cột Y của bảng để chọn trạng thái</string>
+        </property>
+       </widget>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
